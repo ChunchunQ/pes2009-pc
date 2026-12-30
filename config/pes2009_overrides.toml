@@ -1,0 +1,19 @@
+# Codegen fixes for PES 2009's default.xex (included from pes2009_manifest.toml). Every entry says why it is here.
+
+[functions]
+# tail branches into .pdata gaps (first codegen: "target not in any function")
+0x8292A3D8 = {}
+0x822B2F38 = {}
+0x82727E90 = {}
+
+# sub_82717868: byte table indexed by r4 without a bound, 25 entries (the analysis read on into other data)
+[[switch_tables]]
+address = 0x827178A0
+register = 4
+labels = [0x827178A4, 0x827178C4, 0x827178EC, 0x82717904, 0x82717914, 0x82717934, 0x82717948, 0x8271795C, 0x82717974, 0x8271798C, 0x827179A0, 0x827179B8, 0x827179C8, 0x827179DC, 0x827179EC, 0x82717A04, 0x82717A4C, 0x82717A5C, 0x827178A4, 0x827178A4, 0x827178A4, 0x827178A4, 0x827178A4, 0x827178A4, 0x827178A4]
+
+# sub_82AEE080, second switch: 11 entries (cmplwi r11,10 far above it)
+[[switch_tables]]
+address = 0x82AEE34C
+register = 11
+labels = [0x82AEE350, 0x82AEE3D0, 0x82AEE350, 0x82AEE3D0, 0x82AEE3D0, 0x82AEE3D0, 0x82AEE3D0, 0x82AEE350, 0x82AEE3D0, 0x82AEE3D0, 0x82AEE3D0]

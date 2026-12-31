@@ -1,0 +1,455 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Pro Evolution Soccer 2009",
+  "repo": "ChunchunQ/pes2009-pc",
+  "inputs": [
+    {
+      "id": "game",
+      "role": "game",
+      "label": "Your PES 2009 (Xbox 360, Europe): the disc image (.iso) or the extracted game folder",
+      "help": "Both European discs work: the English one and the Spanish, Italian and Portuguese one. The folder is the one with default.xex in it.",
+      "formats": [
+        {
+          "type": "file",
+          "extensions": [
+            "iso"
+          ]
+        },
+        {
+          "type": "folder"
+        }
+      ],
+      "check": {
+        "ids": [
+          "4B4E07F0"
+        ]
+      }
+    }
+  ],
+  "start": {
+    "program": [
+      "pes2009.exe"
+    ],
+    "opens": "launcher"
+  },
+  "config": [
+    {
+      "id": "main",
+      "format": "toml",
+      "file": [
+        {
+          "path": "{install}/pes2009.toml"
+        }
+      ],
+      "game_path": "pes2009_game_path"
+    }
+  ],
+  "settings": [
+    {
+      "id": "render",
+      "label": "Resolution",
+      "group": "Video",
+      "choices": [
+        {
+          "label": "Auto (your screen)",
+          "set": {
+            "pes2009_render": "\"auto\""
+          }
+        },
+        {
+          "label": "720p",
+          "set": {
+            "pes2009_render": "\"720p\""
+          }
+        },
+        {
+          "label": "1080p",
+          "set": {
+            "pes2009_render": "\"1080p\""
+          }
+        },
+        {
+          "label": "1440p",
+          "set": {
+            "pes2009_render": "\"1440p\""
+          }
+        },
+        {
+          "label": "4K",
+          "set": {
+            "pes2009_render": "\"4k\""
+          }
+        }
+      ],
+      "defaults": {
+        "pes2009_render": "\"auto\""
+      },
+      "help": "720p is the console's own. More than your screen is sharper, but slower."
+    },
+    {
+      "id": "fullscreen",
+      "label": "Display",
+      "group": "Video",
+      "choices": [
+        {
+          "label": "Fullscreen (borderless)",
+          "set": {
+            "fullscreen": "true"
+          }
+        },
+        {
+          "label": "Window",
+          "set": {
+            "fullscreen": "false"
+          }
+        }
+      ],
+      "defaults": {
+        "fullscreen": "true"
+      }
+    },
+    {
+      "id": "upscaler",
+      "label": "Upscaling",
+      "group": "Video",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "pes2009_upscaler": "\"off\""
+          }
+        },
+        {
+          "label": "DLAA",
+          "set": {
+            "pes2009_upscaler": "\"dlaa\"",
+            "pes2009_msaa": "1"
+          }
+        },
+        {
+          "label": "DLSS Quality",
+          "set": {
+            "pes2009_upscaler": "\"dlss_quality\"",
+            "pes2009_msaa": "1"
+          }
+        },
+        {
+          "label": "DLSS Balanced",
+          "set": {
+            "pes2009_upscaler": "\"dlss_balanced\"",
+            "pes2009_msaa": "1"
+          }
+        },
+        {
+          "label": "DLSS Performance",
+          "set": {
+            "pes2009_upscaler": "\"dlss_performance\"",
+            "pes2009_msaa": "1"
+          }
+        },
+        {
+          "label": "FSR Native AA",
+          "set": {
+            "pes2009_upscaler": "\"fsr_native\"",
+            "pes2009_msaa": "1"
+          }
+        },
+        {
+          "label": "FSR Quality",
+          "set": {
+            "pes2009_upscaler": "\"fsr_quality\"",
+            "pes2009_msaa": "1"
+          }
+        },
+        {
+          "label": "FSR Balanced",
+          "set": {
+            "pes2009_upscaler": "\"fsr_balanced\"",
+            "pes2009_msaa": "1"
+          }
+        },
+        {
+          "label": "FSR Performance",
+          "set": {
+            "pes2009_upscaler": "\"fsr_performance\"",
+            "pes2009_msaa": "1"
+          }
+        }
+      ],
+      "defaults": {
+        "pes2009_upscaler": "\"off\""
+      },
+      "help": "DLSS and DLAA need an NVIDIA RTX card. FSR works on any card. Turns Anti-aliasing off."
+    },
+    {
+      "id": "neural",
+      "label": "DLSS 5 Neural Rendering",
+      "group": "Video",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "pes2009_neural": "\"off\""
+          }
+        },
+        {
+          "label": "Fast",
+          "set": {
+            "pes2009_neural": "\"on\"",
+            "pes2009_msaa": "1"
+          }
+        },
+        {
+          "label": "Full",
+          "set": {
+            "pes2009_neural": "\"full\"",
+            "pes2009_msaa": "1"
+          }
+        }
+      ],
+      "defaults": {
+        "pes2009_neural": "\"off\""
+      },
+      "help": "NVIDIA RTX cards only, heavy. Below 60 fps the match slows down. Turns Anti-aliasing off."
+    },
+    {
+      "id": "msaa",
+      "label": "Anti-aliasing",
+      "group": "Video",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "pes2009_msaa": "1"
+          }
+        },
+        {
+          "label": "2x MSAA",
+          "set": {
+            "pes2009_msaa": "2"
+          }
+        },
+        {
+          "label": "4x MSAA",
+          "set": {
+            "pes2009_msaa": "4"
+          }
+        },
+        {
+          "label": "8x MSAA",
+          "set": {
+            "pes2009_msaa": "8"
+          }
+        }
+      ],
+      "defaults": {
+        "pes2009_msaa": "1"
+      },
+      "help": "Smoother edges. Only without Upscaling and DLSS 5.",
+      "when": {
+        "pes2009_upscaler": "\"off\"",
+        "pes2009_neural": "\"off\""
+      }
+    },
+    {
+      "id": "aniso",
+      "label": "Texture Filtering",
+      "group": "Video",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "anisotropic_override": "0"
+          }
+        },
+        {
+          "label": "4x",
+          "set": {
+            "anisotropic_override": "3"
+          }
+        },
+        {
+          "label": "8x",
+          "set": {
+            "anisotropic_override": "4"
+          }
+        },
+        {
+          "label": "16x",
+          "set": {
+            "anisotropic_override": "5"
+          }
+        }
+      ],
+      "defaults": {
+        "anisotropic_override": "5"
+      },
+      "help": "A sharper pitch and stands in the distance."
+    },
+    {
+      "id": "showfps",
+      "label": "Show FPS",
+      "group": "Video",
+      "choices": [
+        {
+          "label": "On",
+          "set": {
+            "pes2009_show_fps": "true"
+          }
+        },
+        {
+          "label": "Off",
+          "set": {
+            "pes2009_show_fps": "false"
+          }
+        }
+      ],
+      "defaults": {
+        "pes2009_show_fps": "false"
+      }
+    },
+    {
+      "id": "language",
+      "label": "Language",
+      "group": "Game",
+      "choices": [
+        {
+          "label": "English",
+          "set": {
+            "pes2009_language": "\"en\""
+          }
+        },
+        {
+          "label": "Français",
+          "set": {
+            "pes2009_language": "\"fr\""
+          }
+        },
+        {
+          "label": "Deutsch",
+          "set": {
+            "pes2009_language": "\"de\""
+          }
+        },
+        {
+          "label": "Español",
+          "set": {
+            "pes2009_language": "\"es\""
+          }
+        },
+        {
+          "label": "Italiano",
+          "set": {
+            "pes2009_language": "\"it\""
+          }
+        },
+        {
+          "label": "Português",
+          "set": {
+            "pes2009_language": "\"pt\""
+          }
+        }
+      ],
+      "defaults": {
+        "pes2009_language": "\"en\""
+      },
+      "help": "Only the languages on your disc work."
+    },
+    {
+      "id": "keyboard",
+      "label": "Controls",
+      "group": "Controls",
+      "choices": [
+        {
+          "label": "Keyboard + controller",
+          "set": {
+            "mnk_mode": "true"
+          }
+        },
+        {
+          "label": "Controller",
+          "set": {
+            "mnk_mode": "false"
+          }
+        }
+      ],
+      "defaults": {
+        "mnk_mode": "true"
+      }
+    },
+    {
+      "id": "vibration",
+      "label": "Vibration",
+      "group": "Controls",
+      "choices": [
+        {
+          "label": "On",
+          "set": {
+            "vibration": "true"
+          }
+        },
+        {
+          "label": "Off",
+          "set": {
+            "vibration": "false"
+          }
+        }
+      ],
+      "defaults": {
+        "vibration": "true"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "Video"
+    },
+    {
+      "id": "Game"
+    },
+    {
+      "id": "Controls"
+    }
+  ],
+  "folders": {
+    "game": [
+      {
+        "path": "{install}"
+      }
+    ],
+    "crash": [
+      {
+        "path": "{install}/crash"
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "logs",
+      "label": "Open Logs",
+      "help": "run.log and regpu.log are here.",
+      "open": "game"
+    },
+    {
+      "id": "crash",
+      "label": "Open Crash Reports",
+      "open": "crash"
+    }
+  ],
+  "saves": [
+    "{install}/userdata/B13EBABEBABEBABE/4B4E07F0",
+    "{install}/userdata/achievements",
+    "{install}/pes2009.toml"
+  ],
+  "system": {
+    "windows": {
+      "version": "10",
+      "minimum": {
+        "os": "Windows 10 64-bit",
+        "gpu": "DirectX 12 graphics card"
+      }
+    },
+    "notes": "Saves made while you are signed in to NOBK Online are in the userdata folder, but not in the launcher's save copies: copy userdata before you uninstall the game."
+  }
+}

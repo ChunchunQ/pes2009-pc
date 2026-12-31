@@ -50,6 +50,7 @@ See [BUILDING.md](BUILDING.md).
 | `regpu/` | the renderer plugin for this game: boot screen, shader list, overlay, DLSS 5 bridge |
 | `third_party/ReGPU/` | ReGPU (Direct3D 12) with the changes the port needs |
 | `tools/` | build scripts and helpers for disc images |
+| `recomplauncher.json` | the game's setup and settings for [RecompLauncher](https://recomplauncher.com); in a release zip it goes beside `pes2009.exe` |
 
 Settings are in `pes2009.toml` beside `pes2009.exe`, for example:
 

@@ -60,5 +60,8 @@ The game does not start without `rexgpu-regpu.dll`: ReGPU is its only renderer.
 Put the game's files (the folder with `default.xex`) into `Game\` beside
 `pes2009.exe`, or start it with `--game_data_root=<folder>`. Saves and the shader cache go to `userdata\` beside the exe.
 
+Updates (`src\update`) come from `nobkonline.com/pes2009/update-open/` and only when they are signed with a key of `update_public_key.txt`. Delete the
+keys in that file to build without updates.
+
 Checked on 31 Dec 2026 from a clean tree: codegen, `pes2009.exe` and `rexgpu-regpu.dll` built against the SDK at `bd833a2` with Visual
 Studio 2026's clang; the game ran on Direct3D 12 from the opening film into a match.

@@ -5,6 +5,7 @@
 #include <fstream>
 #include <string>
 #include <system_error>
+#include <thread>
 
 #include <rex/cvar.h>
 #include <rex/filesystem.h>
@@ -20,6 +21,13 @@
 #define NOMINMAX
 #endif
 #include <windows.h>
+
+#include "../update/nobk_update.h"
+#endif
+
+// The public half of the update signing key (update_public_key.txt, CMakeLists.txt); "" = no updates.
+#ifndef NOBK_UPDATE_KEY
+#define NOBK_UPDATE_KEY ""
 #endif
 
 // The settings the ReGPU glue (regpu/src/regpu_graphics_system.cpp) reads by name. Change them in pes2009.toml.
@@ -37,6 +45,32 @@ REXCVAR_DEFINE_STRING(pes2009_game_path, "", "PES 2009", "The game files: a fold
 namespace pes2009 {
 namespace {
 std::filesystem::path g_root;
+
+#if defined(_WIN32)
+// Asks once when a newer build is published, downloads it (signed, nobk_update.cpp) and puts it in place for the next start.
+void UpdateThread() {
+  using nobk::update::Phase;
+  auto wait = [](Phase a, Phase b) {
+    for (;;) {
+      const Phase p = nobk::update::Get().phase;
+      if (p != a && p != b) return p;
+      Sleep(500);
+    }
+  };
+  if (wait(Phase::Checking, Phase::Off) != Phase::Available) return;
+  const auto s = nobk::update::Get();
+  const std::wstring latest(s.latest.begin(), s.latest.end());
+  if (MessageBoxW(nullptr, (L"A newer version of PES 2009 for PC is out (" + latest + L").\n\nDownload it now? You can go on playing; it is used from the next start.").c_str(),
+                  L"PES 2009", MB_YESNO | MB_ICONINFORMATION | MB_SETFOREGROUND) != IDYES)
+    return;
+  nobk::update::Download();
+  Sleep(1000);
+  if (wait(Phase::Available, Phase::Downloading) == Phase::Ready && nobk::update::Apply())
+    MessageBoxW(nullptr, L"The new version is in place. Close the game and start it again to use it.", L"PES 2009", MB_OK | MB_ICONINFORMATION);
+  else
+    MessageBoxW(nullptr, L"The update did not work this time. The game stays as it is and asks again at the next start.", L"PES 2009", MB_OK | MB_ICONWARNING);
+}
+#endif
 
 std::string Utf8(const std::filesystem::path& p) {
   const auto u8 = p.u8string();
@@ -147,6 +181,9 @@ rex::PathConfig FinalizePaths(const rex::PathConfig& defaults) {
 #if defined(_WIN32)
   // the ReGPU glue's first-start shader search and boot screen read the game from here
   SetEnvironmentVariableW(L"PES2009_GAME_DIR", paths.game_data_root.wstring().c_str());
+  // Updates of this open build have their own address: the full build's would put the full build here.
+  nobk::update::Start({"pes2009-open", L"nobkonline.com", L"/pes2009/update-open/latest.txt", NOBK_UPDATE_KEY, g_root, paths.user_data_root / "update"});
+  std::thread(UpdateThread).detach();
 #endif
   return paths;
 }

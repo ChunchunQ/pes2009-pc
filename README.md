@@ -7,16 +7,19 @@ Pro Evolution Soccer 2009, the Xbox 360 game, running natively on Windows. The g
 
 ## Play it
 
-**[Download the ready build and see how to play](https://nobkonline.com/pes2009/how-to-play/)** (Windows 10 / 11).
-The same file is under [Releases](https://github.com/ChunchunQ/pes2009-pc/releases).
+**[Full version, with how to play](https://nobkonline.com/pes2009/how-to-play/)** (Windows 10 / 11): online play, the 2008-09 season's
+names, crests, kits and faces, and a commentary pack.
+
+**[Releases](https://github.com/ChunchunQ/pes2009-pc/releases)** here have the same game without the season's licensed content and without
+the commentary pack: you play with the teams of your own disc.
 
 **You need your own PES 2009 disc for Xbox 360** (Europe; both work: the English one and the Spanish, Italian and Portuguese one).
 This project does not share the game, discs or ISO files. Please do not ask for them here.
 
-The ready build also has online play through [NOBK Online](https://nobkonline.com/pes2009/) (quick match, ranked matches, rooms up to
-2 v 2, Legends for four), the names, crests, kits and faces of the 2008-09 season, the settings panel (F1) and automatic updates.
-**This repository is the port without those parts**, so what you build from it runs offline with the teams of your disc: Champions
-League, Exhibition, Become a Legend, Master League, League and Cup, Training and Edit.
+Both have online play through [NOBK Online](https://nobkonline.com/pes2009/) (quick match, ranked matches, rooms up to 2 v 2, Legends for
+four), the settings panel (F1) and automatic updates. **The code of the online part and of the F1 panel is not in this repository**: our live
+servers for all our games share it, so it stays private for security reasons. What you build from here runs offline: Champions League,
+Exhibition, Become a Legend, Master League, League and Cup, Training and Edit.
 
 ## What it does
 
@@ -25,7 +28,7 @@ League, Exhibition, Become a Legend, Master League, League and Cup, Training and
 - Xbox and PlayStation controllers, or the keyboard with a football layout.
 - The first start prepares the game's shaders behind a progress screen, so the matches do not stop for them.
 
-Pictures from the ready build:
+Pictures from the full version:
 
 | | |
 |---|---|
@@ -45,7 +48,8 @@ See [BUILDING.md](BUILDING.md).
 
 | Path | What |
 |---|---|
-| `src/` | the app, the console camera calls a PC does not have; `src/offline/` paths and settings |
+| `src/` | the app, the console camera calls a PC does not have, one controller question at a time; `src/offline/` paths and settings |
+| `src/update/` | the updater: signed updates, checked with the public keys in `update_public_key.txt` |
 | `config/`, `pes2009_manifest.toml` | ReXGlue codegen configuration |
 | `regpu/` | the renderer plugin for this game: boot screen, shader list, overlay, DLSS 5 bridge |
 | `third_party/ReGPU/` | ReGPU (Direct3D 12) with the changes the port needs |

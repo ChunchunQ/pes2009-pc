@@ -15,8 +15,8 @@ function Run($exe, [string[]]$argv) {
   & $exe @argv
   if ($LASTEXITCODE -ne 0) { throw "$exe failed with exit code $LASTEXITCODE" }
 }
-Get-Process pes2009 -ErrorAction SilentlyContinue | Stop-Process -Force
 $Build = "$Root\out\build\win-amd64-release"
+Get-Process pes2009 -ErrorAction SilentlyContinue | Where-Object { $_.Path -like "$Build\*" } | Stop-Process -Force   # this build only
 # Always explicit: never let CMake's package registry pick another game's SDK (FIFA lesson, MK9 build_sdk.ps1).
 $cfg = @("-S", $Root, "-B", $Build, "-G", "Ninja", "-DCMAKE_BUILD_TYPE=Release",
   "-Drexglue_DIR=$Root\sdk\lib\cmake\rexglue", "-DCMAKE_FIND_PACKAGE_NO_PACKAGE_REGISTRY=ON")

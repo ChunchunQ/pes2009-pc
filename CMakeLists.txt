@@ -22,6 +22,9 @@ set(PES2009_SOURCES
     src/pes2009_usbcam.cpp
     src/offline/offline_setup.cpp
 )
+if(WIN32)
+    list(APPEND PES2009_SOURCES src/pes2009_input_lock.cpp src/update/nobk_update.cpp)
+endif()
 
 if(WIN32)
     # The exe's icon: steam/icon.ico when it exists (your own; not in the repository)
@@ -40,5 +43,9 @@ endif()
 rexglue_setup_target(pes2009)
 
 if(WIN32)
-    target_link_libraries(pes2009 PRIVATE ole32 uuid)
+    target_link_libraries(pes2009 PRIVATE ole32 uuid bcrypt winhttp)
+    # Updates (src/update): the public half of the signing keys, one per line. Without the file the game has no updates.
+    file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/update_public_key.txt" PES2009_KEYS REGEX "^[0-9a-f]+$")
+    string(REPLACE ";" "" PES2009_KEYS "${PES2009_KEYS}")
+    target_compile_definitions(pes2009 PRIVATE NOBK_UPDATE_KEY="${PES2009_KEYS}")
 endif()
